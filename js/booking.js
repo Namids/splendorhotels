@@ -1,0 +1,8 @@
+(()=>{const f=document.querySelector('[data-booking]');if(!f)return;const e=f.elements,box=f.querySelector('.summary');
+new URLSearchParams(location.search).forEach((v,k)=>{if(k==='guests')e.adults.value=parseInt(v)||1;else if(k==='room'){const o=[...e.room.options].find(o=>o.text.toLowerCase()===v.toLowerCase());if(o)e.room.value=o.value}else if(e[k])e[k].value=v});
+const day=d=>d.toLocaleDateString('en-CA'),next=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+1);return day(d)},today=day(new Date());
+const nights=()=>Math.round((new Date(e.checkout.value)-new Date(e.checkin.value))/864e5);
+function up(){e.checkin.min=today;e.checkout.min=next(e.checkin.value||today);const n=nights();box.textContent=n>0?`${n} night${n>1?'s':''} · ${e.rooms.value} room(s) · ${e.adults.value} adult(s), ${e.children.value} children · ${e.room.value}`:'Choose your dates to see your stay summary.'}
+f.addEventListener('input',up);up();
+f.addEventListener('submit',ev=>{ev.preventDefault();const t=['Hello Splendor Hotels, I would like to make a reservation enquiry.','',`Name: ${e.name.value}`,`Phone: ${e.phone.value}`,`Email: ${e.email.value||'-'}`,`Check-in: ${e.checkin.value}`,`Check-out: ${e.checkout.value} (${nights()} night/s)`,`Rooms: ${e.rooms.value} (${e.room.value})`,`Adults: ${e.adults.value}, Children: ${e.children.value}`,`Arrival: ${e.arrival.value}`,`Requests: ${e.message.value||'None'}`,'','Please confirm availability and rate.'].join('\n');
+const m=encodeURIComponent(t);if(ev.submitter&&ev.submitter.value==='mail')location.href=`mailto:splendorhotel2026@gmail.com?subject=Reservation%20enquiry&body=${m}`;else window.open(`https://wa.me/2348146540987?text=${m}`,'_blank','noopener')})})();
